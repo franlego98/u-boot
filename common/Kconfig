@@ -114,6 +114,24 @@ config TPL_LOGLEVEL
 	depends on TPL
 	default LOGLEVEL
 
+config MEMORY_LOGS
+	bool "Enable memory logs"
+	help
+	  This option enables logging to a memory buffer. This is useful
+	  for debug when only JTAG is available. Memory logs can be readed from
+	  a memory dump.
+
+config MEMORY_LOGS_ADDR
+	int "Memory logs buffer base address"
+	depends on MEMORY_LOGS
+
+config MEMORY_LOGS_SIZE
+	int "Memory logs buffer size"
+	depends on MEMORY_LOGS
+	default 0x10000
+	help
+	  This option sets the size of the memory log buffer.
+
 config VPL_LOGLEVEL
 	int "loglevel for VPL"
 	depends on VPL

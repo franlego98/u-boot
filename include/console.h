@@ -13,6 +13,10 @@
 
 extern char console_buffer[];
 
+#if CONFIG_IS_ENABLED(MEMORY_LOGS)
+char *memory_logs_ptr;
+#endif
+
 /* common/console.c */
 int console_init_f(void);	/* Before relocation; uses the serial  stuff */
 int console_init_r(void);	/* After  relocation; uses the console stuff */

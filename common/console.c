@@ -708,8 +708,18 @@ static inline void pre_console_puts(const char *s) {}
 static inline void print_pre_console_buffer(int flushpoint) {}
 #endif
 
+
+
 void putc(const char c)
 {
+
+#if CONFIG_IS_ENABLED(MEMORY_LOGS)
+	if(memory_logs_ptr >= CONFIG_VALUE(MEMORY_LOGS_ADDR) + CONFIG_VALUE(MEMORY_LOGS_SIZE))
+		memory_logs_ptr = (char *)CONFIG_VALUE(MEMORY_LOGS_ADDR);
+
+	*memory_logs_ptr++ = c;
+#endif
+
 	if (!gd)
 		return;
 
